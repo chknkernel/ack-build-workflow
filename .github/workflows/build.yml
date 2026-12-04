@@ -24,19 +24,19 @@ on:
   workflow_dispatch:
     inputs:
       ack_branch:
-        description: 'Android-common-kernel branch (e.g. common-android13-5.15)'
+        description: 'Android-common-kernel branch (e.g. common-android14-6.1)'
         required: true
-        default: 'common-android13-5.15'
+        default: 'common-android14-6.1'
         type: string
       custom_kernel_repo:
         description: 'Custom kernel repository'
         required: true
-        default: 'https://github.com/ChicKernel/device_xiaomi_gemstones-kernel'
+        default: 'https://github.com/chknkernel/device_xiaomi_amethyst-kernel'
         type: string
       custom_kernel_repo_branch:
         description: 'Custom kernel repository branch'
         required: true
-        default: 'android13-5.15-lts'
+        default: 'android14-6.1'
         type: string
       clang_prebuilt_branch:
         description: 'Clang prebuilts branch (leave empty to use the ACK manifest version)'
@@ -46,7 +46,7 @@ on:
       anykernel_url_plus_branch:
         description: 'Space-separated AnyKernel3 fork URL + (Optional) Branch'
         required: true
-        default: 'https://github.com/ChicKernel/AnyKernel3'
+        default: 'https://github.com/chknkernel/AnyKernel3'
         type: string
       kernel_image_type:
         description: 'Kernel image to package (Image.gz, Image.lz4, etc)'
@@ -55,12 +55,12 @@ on:
       fast_build:
         description: 'Instruct tools to perform a Fast Build'
         required: true
-        default: true
+        default: false
         type: boolean
       use_kleaf:
         description: 'Use the kleaf build system instead of build script'
         required: true
-        default: false
+        default: true
         type: boolean
       extra_args:
         description: 'Extra arguments that will be passed to build system/script'
@@ -68,7 +68,7 @@ on:
       build_configs:
         description: 'Space-separated list of build configurations'
         required: true
-        default: 'build.config.gki.aarch64.chickernel build.config.gki.aarch64.chickernel.ksun build.config.gki.aarch64.chickernel.ksun.susfs'
+        default: 'chknkernel'
         type: string
 
 jobs:
