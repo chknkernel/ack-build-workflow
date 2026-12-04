@@ -203,7 +203,7 @@ jobs:
             --current-branch \
             --optimized-fetch \
             --force-sync \
-            --fetch-submodules \
+            --recurse-submodules \
             -j$(nproc --all)
 
       - name: Build, and process the kernel(s)
