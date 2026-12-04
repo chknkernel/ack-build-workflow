@@ -38,11 +38,11 @@ on:
         required: true
         default: 'android13-5.15-lts'
         type: string
-      use_latest_clang:
-        description: 'Use the latest clang prebuilts (Check README!)'
-        required: true
-        default: true
-        type: boolean
+      clang_prebuilt_branch:
+        description: 'Clang prebuilts branch (leave empty to use the ACK manifest version)'
+        required: false
+        default: 'android16-release'
+        type: string
       anykernel_url_plus_branch:
         description: 'Space-separated AnyKernel3 fork URL + (Optional) Branch'
         required: true
@@ -81,6 +81,7 @@ jobs:
       ACK_BRANCH: ${{ github.event.inputs.ack_branch }}
       COMMON_REPO: ${{ github.event.inputs.custom_kernel_repo }}
       COMMON_REPO_BRANCH: ${{ github.event.inputs.custom_kernel_repo_branch }}
+      CLANG_PREBUILT_BRANCH: ${{ github.event.inputs.clang_prebuilt_branch }}
       AK3_GIT_URL_PLUS_BRANCH: ${{ github.event.inputs.anykernel_url_plus_branch }}
 
       AK3_DIR: ${{ github.workspace }}/kernel-build/anykernel3
@@ -123,6 +124,12 @@ jobs:
           validate_single_word "${COMMON_REPO_BRANCH}" \
           "Custom Kernel repo branch"
 
+          if [ -n "${CLANG_PREBUILT_BRANCH}" ]; 
+            then
+              validate_single_word "${CLANG_PREBUILT_BRANCH}" \
+              "Clang prebuilts branch"
+          fi
+
           if [ ! -z "${AK3_GIT_BRANCH}" ]; 
             then 
               validate_single_word "${AK3_GIT_BRANCH}" \
@@ -134,7 +141,6 @@ jobs:
 
       - name: Setup build workspace and a local manifest
         env:
-          USE_LATEST_CLANG: ${{ github.event.inputs.use_latest_clang }}
           CUSTOM_MANIFEST: .repo/local_manifests/custom.xml
         run: |
           REPO_SOURCE=$(echo ${COMMON_REPO} | cut -d'/' -f3)
@@ -157,9 +163,10 @@ jobs:
           mecho '    <linkfile src="." dest=".source_date_epoch_dir" />'
           mecho '  </project>'
 
-          if [ "${USE_LATEST_CLANG}" = true ]; then
-            mecho '  <remove-project name="platform/prebuilts/clang/host/linux-x86" />'
-            mecho '  <project path="prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" revision="main" clone-depth="1" />'
+          if [ -n "${CLANG_PREBUILT_BRANCH}" ]; 
+            then
+              mecho '  <remove-project name="platform/prebuilts/clang/host/linux-x86" />'
+              mecho "  <project path=\"prebuilts/clang/host/linux-x86\" name=\"platform/prebuilts/clang/host/linux-x86\" revision=\"${CLANG_PREBUILT_BRANCH}\" clone-depth=\"1\" />"
           fi
 
           mecho '</manifest>'

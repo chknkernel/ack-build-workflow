@@ -23,11 +23,11 @@ Parameters:
     - Branch to use from your custom kernel repository
 
     `default:` **[android13-5.15-lts](https://github.com/ChicKernel/device_xiaomi_gemstones-kernel/tree/android13-5.15-lts)**
-- 🔴 Use the latest clang prebuilts
-    - If enabled, will override the ACK manifest to use upstream branch of `clang/host/linux-x86` prebuilts
-    - On newer branches, select this strictly only if your `build.config.constants` uses the upstream clang toolchain.
+- 🔴 Clang prebuilts branch
+    - Overrides the ACK manifest branch for `clang/host/linux-x86` prebuilts with the branch you specify.
+    - Leave empty to use the version from the ACK manifest.
 
-    `default:` yes
+    `default:` `android16-release`
 - 🟡 Space-separated AnyKernel3 fork URL + (optional) branch:
     - Git URL leading to your AK3 fork, and optionally branch
     - Used in post-build to package the kernel image(s)
