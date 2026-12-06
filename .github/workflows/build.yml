@@ -187,6 +187,11 @@ jobs:
       - name: Clean up container
         uses: rokibhasansagar/slimhub_actions@main
 
+      - name: Setup swap space
+        uses: pierotofy/set-swap-space@master
+        with:
+          swap-size-gb: 10
+
       - name: Initialize the manifest, and sync
         working-directory: kernel-build
         run: |
