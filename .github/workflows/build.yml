@@ -41,7 +41,7 @@ on:
       clang_prebuilt_branch:
         description: 'Clang prebuilts branch (leave empty to use the ACK manifest version)'
         required: false
-        default: 'android16-release'
+        default: 'android17-release'
         type: string
       anykernel_url_plus_branch:
         description: 'Space-separated AnyKernel3 fork URL + (Optional) Branch'
@@ -195,7 +195,7 @@ jobs:
             --depth=1 \
             --dissociate \
             -u https://android.googlesource.com/kernel/manifest \
-            -b ${ACK_BRANCH}
+            -b "${ACK_BRANCH}"
 
           repo sync \
             --no-tags \
@@ -205,6 +205,19 @@ jobs:
             --force-sync \
             --recurse-submodules \
             -j$(nproc --all)
+
+      - name: Run after-sync scripts (if any)
+        working-directory: kernel-build
+        env:
+          USE_KLEAF: ${{ github.event.inputs.use_kleaf }}
+        run: |
+          if [[ "${USE_KLEAF}" = true ]];
+            then
+              if [[ -f common/scripts/after-sync.sh ]];
+                then bash common/scripts/after-sync.sh
+                else echo "After-sync script not found"
+              fi
+          fi
 
       - name: Build, and process the kernel(s)
         working-directory: kernel-build

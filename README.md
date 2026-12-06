@@ -27,7 +27,7 @@ Parameters:
     - Overrides the ACK manifest branch for `clang/host/linux-x86` prebuilts with the branch you specify.
     - Leave empty to use the version from the ACK manifest.
 
-    `default:` `android16-release`
+    `default:` `android17-release`
 - 🟡 Space-separated AnyKernel3 fork URL + (optional) branch:
     - Git URL leading to your AK3 fork, and optionally branch
     - Used in post-build to package the kernel image(s)
@@ -58,11 +58,13 @@ Parameters:
     `default:` `chknkernel`
 
 # Notes
-**A**ndroid **c**ommon **k**ernels above `common-android13-5.15` don't have `build.sh` support, 
+- **A**ndroid **c**ommon **k**ernels above `common-android13-5.15` don't have `build.sh` support, 
 and building without `kleaf` may not be possible. Make sure to select building with `kleaf` if that's the case.
 
-By default, this GitHub workflow will retain artifacts for 30 days. You can increase or remove this expiration period 
+- By default, this GitHub workflow will retain artifacts for 30 days. You can increase or remove this expiration period 
 if you need to by modifying the `retention-days` value in `build.yml`.
 
-Also, this github workflow has reached the input limitation (10) and adding more 
+- This workflow contains an optional `common/scripts/after-sync.sh` hook that runs after repo sync is complete.
+
+- Also, this github workflow has reached the input limitation (10) and adding more 
 is not possible traditionally (that's why AK3 has merged branch).
