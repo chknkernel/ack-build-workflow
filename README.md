@@ -42,7 +42,7 @@ Parameters:
     - If enabled, will perform a shorter build at the cost of skiping few optimizations.
     - Depending on the build system used, this can affect LTO configuration or build features
 
-    `default:` no
+    `default:` yes
 - 🟢 Use kleaf build system instead of build script:
     - Whenever to build using `kleaf (bazel)` instead of `build.sh`
     - Requires a different build configuration type (not starting with `build.config...`)

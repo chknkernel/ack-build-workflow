@@ -55,7 +55,7 @@ on:
       fast_build:
         description: 'Instruct tools to perform a Fast Build'
         required: true
-        default: false
+        default: true
         type: boolean
       use_kleaf:
         description: 'Use the kleaf build system instead of build script'
